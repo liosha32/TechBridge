@@ -1,843 +1,397 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080910">
-  <meta name="description" content="Разрабатываем Telegram-ботов, делаем дизайн UI и поддерживаем ваши проекты. Самые доступные цены.">
-  <title>Telegram-боты для вашего бизнеса</title>
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Telegram-боты для вашего бизнеса">
-  <meta property="og:description" content="Telegram-боты, дизайн UI и поддержка по доступным ценам.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%239c70ff'/%3E%3Ctext x='32' y='43' font-size='34' text-anchor='middle' fill='white'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
-  <script>document.documentElement.classList.add("js");</script>
+<meta name="google-site-verification" content="segEmHMi7k7YE4k4x47sASi9IKRnu1Nljq4UsGJMZqI" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05060f">
+<title>Tech.Bridge — Telegram-боты и сайты от 99 $</title>
+<meta name="description" content="Telegram-боты от 99 $ и сайты от 390 $. Принимают заказы и записывают клиентов 24/7. Цена фиксируется до старта.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237c5cff'/%3E%3Cpath d='M16 33l30-12-5 23-9-7-5 5-1-9z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05060f;--card:rgba(20,24,52,.62);--line:rgba(130,140,255,.2);--text:#f2f4ff;--mut:#a0a8d6;--a:#7c5cff;--b:#3d9bff;--c:#35e0d0;--grad:linear-gradient(120deg,#7c5cff,#3d9bff 60%,#35e0d0)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font:inherit;color:inherit}
+.wrap{width:min(1140px,calc(100% - 40px));margin-inline:auto}
+h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.12;margin:0}
+h1{font-size:clamp(32px,5.4vw,62px);letter-spacing:-.035em}
+h2{font-size:clamp(26px,3.6vw,42px);letter-spacing:-.025em}
+section{padding:96px 0;position:relative}
+.lead{color:var(--mut);font-size:18px;max-width:560px}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+.floor{position:fixed;inset:auto 0 0 0;height:55vh;z-index:-2;perspective:500px;pointer-events:none;opacity:.5;-webkit-mask-image:linear-gradient(to top,#000,transparent);mask-image:linear-gradient(to top,#000,transparent)}
+.floor i{position:absolute;inset:-100% -50% 0;transform:rotateX(68deg);transform-origin:bottom;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:60px 60px;animation:fl 6s linear infinite}
+@keyframes fl{to{background-position:0 60px}}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(circle at 78% 8%,rgba(124,92,255,.35),transparent 38%),radial-gradient(circle at 10% 45%,rgba(61,155,255,.18),transparent 40%)}
 
-  <style>
-    :root {
-      --bg: #080910;
-      --card: rgba(255, 255, 255, .045);
-      --line: rgba(255, 255, 255, .09);
-      --text: #f5f6fb;
-      --muted: #a2a5b5;
-      --purple: #9c70ff;
-      --blue: #58a6ff;
-      --cyan: #62e3de;
-      --radius: 24px;
-      --max: 1160px;
-    }
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 28px;border-radius:16px;border:0;background:var(--grad);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 12px 34px rgba(80,90,255,.4),inset 0 1px rgba(255,255,255,.3);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 18px 44px rgba(80,90,255,.55),inset 0 1px rgba(255,255,255,.3)}
+.btn.ghost{background:rgba(255,255,255,.05);border:1px solid var(--line);box-shadow:none}
+.btn.sm{min-height:42px;padding:0 18px;font-size:14px}
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+header{position:sticky;top:0;z-index:30;background:rgba(5,6,15,.7);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px}
+.logo{font-family:Unbounded;font-weight:700;font-size:17px}
+nav{display:flex;align-items:center;gap:26px;font-size:15px;color:var(--mut)}
+nav a:hover{color:#fff}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px}
 
-    body {
-      margin: 0;
-      color: var(--text);
-      background:
-        radial-gradient(ellipse at 75% 12%, rgba(106, 62, 201, .14), transparent 32%),
-        radial-gradient(ellipse at 8% 48%, rgba(41, 108, 174, .10), transparent 34%),
-        var(--bg);
-      font-family: "Manrope", sans-serif;
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
+.hero{padding:70px 0 40px}
+.hg{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.lead{margin:22px 0 30px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:36px;color:var(--mut);font-size:14px}
+.stats b{display:block;color:#fff;font:700 24px Unbounded}
+.scene{perspective:1200px;display:grid;place-items:center;min-height:560px;position:relative}
+.stage{position:relative;transform-style:preserve-3d;transition:transform .15s ease-out;width:100%;max-width:370px}
+.ring{position:absolute;left:50%;top:50%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;border:1px solid var(--line);transform:translateZ(-80px) rotateX(70deg);box-shadow:0 0 80px rgba(124,92,255,.35),inset 0 0 60px rgba(61,155,255,.2);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:translateZ(-80px) rotateX(70deg) rotateZ(360deg)}}
+.phone{position:relative;background:linear-gradient(160deg,#171c3d,#0a0d22);border:1px solid rgba(160,170,255,.35);border-radius:34px;padding:14px;box-shadow:0 50px 90px rgba(0,0,0,.6),0 0 70px rgba(124,92,255,.35),inset 0 1px rgba(255,255,255,.2);transform:translateZ(30px)}
+.top{display:flex;align-items:center;gap:10px;padding:6px 8px 12px;border-bottom:1px solid var(--line)}
+.ava{width:38px;height:38px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:700}
+.top small{display:block;color:var(--c);font-size:12px;line-height:1}
+.msgs{height:330px;overflow-y:auto;padding:14px 2px;display:flex;flex-direction:column;gap:8px;scrollbar-width:none}
+.msgs::-webkit-scrollbar{display:none}
+.m{max-width:85%;padding:10px 13px;border-radius:16px 16px 16px 4px;background:#1c2350;font-size:14px;line-height:1.45;animation:pop .25s}
+.m.me{align-self:flex-end;background:linear-gradient(120deg,#6a52f0,#3d8cf0);border-radius:16px 16px 4px 16px}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.typing{display:flex;gap:4px;padding:13px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--mut);animation:bn 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bn{50%{transform:translateY(-4px);opacity:.5}}
+.keys{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid var(--line);min-height:62px}
+.keys button{flex:1 1 40%;padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(124,92,255,.14);cursor:pointer;font-size:13px;transition:.2s}
+.keys button:hover{background:rgba(124,92,255,.35);border-color:var(--a)}
+.chip{position:absolute;padding:11px 15px;border-radius:14px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(12px);font-size:13px;font-weight:600;box-shadow:0 20px 40px rgba(0,0,0,.4);animation:fy 5s ease-in-out infinite}
+.c1{top:40px;right:-40px;transform:translateZ(110px)}
+.c2{bottom:90px;left:-50px;transform:translateZ(90px);animation-delay:-2s}
+.c3{bottom:10px;right:-20px;transform:translateZ(70px);animation-delay:-3.5s}
+@keyframes fy{50%{margin-top:-12px}}
+.note{text-align:center;color:var(--mut);font-size:13px;margin-top:6px}
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      opacity: .14;
-      background-image: radial-gradient(rgba(255,255,255,.22) .7px, transparent .7px);
-      background-size: 24px 24px;
-      -webkit-mask-image: linear-gradient(to bottom, black, transparent 80%);
-      mask-image: linear-gradient(to bottom, black, transparent 80%);
-    }
+.tilt{transform-style:preserve-3d;transition:transform .2s ease-out,border-color .2s;will-change:transform}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:24px;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.08)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;perspective:1000px}
+.box{padding:28px}
+.box .ic{width:54px;height:54px;border-radius:16px;background:var(--grad);display:grid;place-items:center;font-size:26px;margin-bottom:18px;transform:translateZ(40px);box-shadow:0 14px 30px rgba(80,90,255,.45)}
+.box h3{font:700 18px "Golos Text";margin-bottom:8px;transform:translateZ(20px)}
+.box p{margin:0;color:var(--mut);font-size:15px}
 
-    a { color: inherit; text-decoration: none; }
-    button, input, textarea { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+.tabs{display:inline-flex;padding:5px;border-radius:16px;border:1px solid var(--line);background:var(--card);margin-top:30px}
+.tabs button{padding:11px 26px;border-radius:12px;border:0;background:transparent;cursor:pointer;font-weight:600;color:var(--mut)}
+.tabs button.on{background:var(--grad);color:#fff;box-shadow:0 8px 24px rgba(80,90,255,.4)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;perspective:1200px;align-items:stretch}
+.plan{display:flex;flex-direction:column;padding:32px 28px;position:relative}
+.plan.hot{border-color:var(--b);background:linear-gradient(170deg,rgba(80,90,255,.3),var(--card));box-shadow:0 30px 80px rgba(70,90,255,.35),inset 0 1px rgba(255,255,255,.15)}
+.badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%) translateZ(40px);background:var(--grad);padding:5px 16px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.plan h3{font-size:20px}
+.plan .for{color:var(--mut);font-size:14px;margin:6px 0 18px;min-height:44px}
+.pr{font:700 40px Unbounded;letter-spacing:-.03em}
+.pr small{font:500 14px "Golos Text";color:var(--mut);letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:11px;font-size:15px}
+.plan li:before{content:"✓";color:var(--c);margin-right:10px;font-weight:700}
+.plan .btn{margin-top:auto;width:100%}
+.guar{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:center;margin-top:34px;color:var(--mut);font-size:15px}
+.guar span:before{content:"✦";color:var(--c);margin-right:8px}
 
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      border-bottom: 1px solid rgba(255,255,255,.06);
-      background: rgba(8, 9, 16, .78);
-      -webkit-backdrop-filter: blur(18px);
-      backdrop-filter: blur(18px);
-    }
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px;counter-reset:s}
+.step{counter-increment:s;padding:24px}
+.step:before{content:counter(s);display:block;font:700 40px Unbounded;margin-bottom:10px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font:700 17px "Golos Text";margin-bottom:6px}
+.step p{margin:0;color:var(--mut);font-size:15px}
 
-    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+/* отзывы */
+.rate{display:flex;align-items:center;gap:4px;color:var(--mut);font-size:15px}
+.rate span{margin-right:8px}
+.rate button{background:none;border:0;padding:2px;cursor:pointer;font-size:30px;line-height:1;color:#3a4270;transition:.15s}
+.rate button.on{color:#ffc857}
+.rate button:hover{transform:scale(1.15)}
 
-    .logo { display: inline-flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.04em; font-size: 18px; }
+.faq{max-width:820px;margin-top:36px;display:grid;gap:10px}
+details{padding:0 24px;border-radius:18px}
+summary{cursor:pointer;list-style:none;padding:20px 30px 20px 0;font-weight:600;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:0;top:14px;font-size:26px;color:var(--c)}
+details[open] summary:after{content:"−"}
+details p{margin:0 0 20px;color:var(--mut)}
 
-    .logo-mark {
-      display: grid;
-      place-items: center;
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      color: white;
-      background: linear-gradient(135deg, var(--purple), var(--blue));
-      box-shadow: 0 0 28px rgba(156,112,255,.35);
-    }
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+form{display:grid;gap:12px;padding:30px}
+.f{width:100%;min-height:54px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(5,6,15,.6)}
+.f:focus{border-color:var(--a);outline:none;box-shadow:0 0 0 3px rgba(124,92,255,.25)}
+.f::placeholder{color:#6a74a8}
+textarea.f{min-height:110px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+.st{min-height:22px;font-size:14px;color:var(--c)}.st.err{color:#ff8fa3}
+.st a{text-decoration:underline}
+.tiny{font-size:12px;color:#7681b4;margin:0}
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.fl{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.fab{position:fixed;right:18px;bottom:18px;z-index:25;display:none}.fab.show{display:inline-flex}
+.rv{opacity:0;transform:translateY(24px) rotateX(8deg);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
 
-    .nav-links { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: 14px; }
-    .nav-links a { transition: color .2s ease; }
-    .nav-links a:hover { color: white; }
-    .nav-cta { padding: 11px 17px; font-size: 13px; }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 52px;
-      padding: 0 22px;
-      border: 1px solid transparent;
-      border-radius: 14px;
-      color: white;
-      background: linear-gradient(110deg, #8358ef, #536bea 55%, #388ee7);
-      box-shadow: 0 10px 35px rgba(91, 93, 224, .24);
-      font-weight: 700;
-      font-size: 14px;
-      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-      cursor: pointer;
-    }
-
-    .button:hover { transform: translateY(-3px); box-shadow: 0 14px 38px rgba(91, 93, 224, .38); }
-    .button-outline { color: var(--text); border-color: var(--line); background: rgba(255,255,255,.035); box-shadow: none; }
-    .button-outline:hover { border-color: rgba(156,112,255,.55); box-shadow: 0 10px 30px rgba(0,0,0,.2); }
-
-    .menu-toggle {
-      display: none;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      width: 44px;
-      height: 44px;
-      color: white;
-      background: var(--card);
-      cursor: pointer;
-    }
-
-    .hero { padding: 104px 0 86px; min-height: 650px; position: relative; }
-    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 46px; }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      color: #c3b1ff;
-      border: 1px solid rgba(156,112,255,.24);
-      background: rgba(156,112,255,.08);
-      border-radius: 100px;
-      padding: 8px 13px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-    }
-    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
-
-    h1 { margin: 24px 0 18px; max-width: 720px; font-size: clamp(42px, 6vw, 72px); line-height: 1.08; letter-spacing: -.065em; }
-    .gradient-text {
-      color: transparent;
-      background: linear-gradient(100deg, #b99bff 4%, #6caeff 54%, #6ce0d7 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-    }
-    .hero-copy { max-width: 610px; color: var(--muted); font-size: 17px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
-    .trust-note { margin-top: 25px; color: #c7c8d2; font-size: 13px; display: flex; align-items: center; gap: 9px; }
-    .trust-note span { color: var(--cyan); font-size: 17px; }
-
-    .visual { min-height: 430px; position: relative; display: grid; place-items: center; perspective: 1000px; }
-    .glow {
-      position: absolute;
-      width: 340px;
-      height: 340px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, rgba(144,91,255,.42), rgba(57,166,255,.20), rgba(76,228,209,.18));
-      filter: blur(68px);
-      animation: glow 8s ease-in-out infinite alternate;
-    }
-    .orbit { position: absolute; width: 390px; height: 390px; border: 1px solid rgba(255,255,255,.08); border-radius: 50%; transform: rotateX(64deg) rotateZ(-18deg); }
-    .orbit::before, .orbit::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.06); border-radius: 50%; inset: 28px; }
-    .orbit::after { inset: 70px; }
-    .mockup {
-      position: relative;
-      width: min(100%, 370px);
-      padding: 18px;
-      border: 1px solid rgba(255,255,255,.16);
-      border-radius: 28px;
-      background: linear-gradient(145deg, rgba(26,28,43,.88), rgba(13,15,25,.84));
-      box-shadow: 0 35px 90px rgba(0,0,0,.45), inset 0 1px rgba(255,255,255,.08);
-      transform: rotateY(-8deg) rotateX(3deg);
-      animation: float 6s ease-in-out infinite;
-    }
-    .mockup-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 17px; color: var(--muted); font-size: 11px; }
-    .mockup-brand { display: flex; gap: 9px; align-items: center; color: white; font-weight: 700; font-size: 13px; }
-    .bot-icon { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 10px; background: linear-gradient(135deg, #8d62f7, #4c9ff0); }
-    .chat { display: grid; gap: 10px; }
-    .bubble {
-      width: fit-content;
-      max-width: 88%;
-      border: 1px solid rgba(255,255,255,.07);
-      border-radius: 15px 15px 15px 4px;
-      padding: 12px 14px;
-      background: rgba(255,255,255,.055);
-      color: #dfe1eb;
-      font-size: 11px;
-    }
-    .bubble.user { justify-self: end; border-radius: 15px 15px 4px 15px; background: rgba(111,93,220,.23); }
-    .bubble strong { color: white; }
-    .quick-actions { display: flex; gap: 7px; margin-top: 2px; }
-    .quick-actions span { flex: 1; padding: 9px 5px; text-align: center; border-radius: 9px; background: rgba(108,133,255,.13); border: 1px solid rgba(108,133,255,.22); color: #c9d1ff; font-size: 9px; }
-    .floating-tag {
-      position: absolute;
-      padding: 11px 14px;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 14px;
-      background: rgba(20,22,34,.82);
-      -webkit-backdrop-filter: blur(15px);
-      backdrop-filter: blur(15px);
-      box-shadow: 0 16px 34px rgba(0,0,0,.24);
-      font-size: 11px;
-      animation: float 5s ease-in-out infinite;
-    }
-    .tag-one { top: 52px; right: -4px; animation-delay: -1s; }
-    .tag-two { bottom: 54px; left: -2px; animation-delay: -2.5s; }
-    .tag-icon { margin-right: 7px; color: var(--cyan); }
-
-    section { padding: 92px 0; position: relative; }
-    .section-heading { max-width: 680px; margin-bottom: 38px; }
-    .section-kicker { color: #a995ff; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-    h2 { margin: 10px 0 12px; font-size: clamp(30px, 4vw, 46px); line-height: 1.15; letter-spacing: -.05em; }
-    .section-heading p { margin: 0; color: var(--muted); font-size: 15px; }
-
-    .benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .benefit-card, .service-card, .step-card, .faq-item {
-      border: 1px solid var(--line);
-      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
-      border-radius: var(--radius);
-    }
-    .benefit-card { min-height: 180px; padding: 23px; transition: transform .25s ease, border-color .25s ease, background .25s ease; }
-    .benefit-card:hover, .service-card:hover { transform: translateY(-6px); border-color: rgba(156,112,255,.4); background-color: rgba(124,98,255,.05); }
-    .icon-box {
-      display: grid;
-      place-items: center;
-      width: 43px;
-      height: 43px;
-      margin-bottom: 17px;
-      border-radius: 14px;
-      color: #c7b6ff;
-      background: linear-gradient(135deg, rgba(156,112,255,.21), rgba(88,166,255,.12));
-      border: 1px solid rgba(156,112,255,.2);
-      font-size: 19px;
-    }
-    .benefit-card h3 { margin: 0 0 7px; font-size: 16px; }
-    .benefit-card p { margin: 0; color: var(--muted); font-size: 13px; }
-
-    .services-section { background: linear-gradient(180deg, transparent, rgba(17,19,31,.55), transparent); }
-    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
-    .service-card { display: flex; flex-direction: column; padding: 25px; min-height: 450px; transition: transform .25s ease, border-color .25s ease; }
-    .service-card.featured { border-color: rgba(156,112,255,.36); box-shadow: 0 15px 55px rgba(80,60,150,.10); }
-    .service-top { display: flex; justify-content: space-between; align-items: center; }
-    .service-top .icon-box { margin-bottom: 0; }
-    .service-label { color: #aeb0bf; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
-    .service-card h3 { margin: 17px 0 9px; font-size: 24px; letter-spacing: -.04em; }
-    .service-card > p { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
-    .service-list { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 9px; color: #d3d5df; font-size: 12px; }
-    .service-list li::before { content: "✓"; color: var(--cyan); margin-right: 9px; font-weight: 800; }
-    .price { margin-top: auto; margin-bottom: 17px; font-size: 14px; color: var(--muted); }
-    .price strong { color: white; font-size: 21px; }
-    .service-card .button { width: 100%; min-height: 47px; font-size: 12px; }
-
-    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
-    .step-card { padding: 21px; min-height: 170px; }
-    .step-number { color: #9b7aff; font-size: 12px; font-weight: 800; letter-spacing: .1em; }
-    .step-card h3 { margin: 18px 0 7px; font-size: 15px; }
-    .step-card p { margin: 0; color: var(--muted); font-size: 12px; }
-
-    .contact-wrap {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr .9fr;
-      gap: 42px;
-      padding: 42px;
-      border: 1px solid rgba(156,112,255,.2);
-      border-radius: 30px;
-      background: radial-gradient(ellipse at 0 0, rgba(124,81,232,.17), transparent 45%), linear-gradient(135deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
-      overflow: hidden;
-    }
-    .contact-copy { position: relative; z-index: 1; }
-    .contact-copy h2 { max-width: 480px; }
-    .contact-copy p { color: var(--muted); max-width: 420px; font-size: 14px; }
-    .contact-note { margin-top: 24px; color: #c7c8d2; font-size: 12px; }
-    .contact-form { display: grid; gap: 12px; position: relative; z-index: 1; }
-    .field { width: 100%; min-height: 50px; padding: 0 15px; color: white; background: rgba(4,5,11,.42); border: 1px solid var(--line); border-radius: 12px; outline: none; }
-    .field:focus { border-color: rgba(156,112,255,.65); box-shadow: 0 0 0 3px rgba(156,112,255,.1); }
-    textarea.field { min-height: 100px; padding: 13px 15px; resize: vertical; }
-    .field::placeholder { color: #777b8d; }
-    .form-status { min-height: 20px; color: var(--cyan); font-size: 12px; }
-    .privacy { color: #818596; font-size: 10px; }
-
-    .faq-list { display: grid; gap: 10px; max-width: 850px; }
-    .faq-item { padding: 0 20px; }
-    .faq-item summary { list-style: none; cursor: pointer; padding: 18px 28px 18px 0; position: relative; font-weight: 700; font-size: 14px; }
-    .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary::after { content: "+"; position: absolute; right: 0; top: 13px; color: #b79dff; font-size: 22px; font-weight: 400; }
-    .faq-item[open] summary::after { content: "−"; }
-    .faq-item p { color: var(--muted); font-size: 13px; margin: -3px 0 18px; }
-
-    footer { padding: 28px 0 34px; border-top: 1px solid rgba(255,255,255,.07); color: var(--muted); font-size: 12px; }
-    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .footer-links { display: flex; gap: 18px; }
-    .footer-links a:hover { color: white; }
-
-    .js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
-    .js .reveal.visible { opacity: 1; transform: translateY(0); }
-    @keyframes float { 0%,100% { transform: translateY(0) rotateY(-8deg) rotateX(3deg); } 50% { transform: translateY(-12px) rotateY(-5deg) rotateX(1deg); } }
-    @keyframes glow { from { transform: scale(.92); opacity: .7; } to { transform: scale(1.08); opacity: 1; } }
-
-    @media (max-width: 900px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .hero { padding-top: 76px; }
-      .visual { min-height: 390px; }
-      .service-grid { grid-template-columns: 1fr 1fr; }
-      .service-card:last-child { grid-column: 1 / -1; min-height: auto; }
-      .benefit-grid { grid-template-columns: repeat(2, 1fr); }
-      .process-grid { grid-template-columns: repeat(2, 1fr); }
-      .contact-wrap { grid-template-columns: 1fr; gap: 25px; }
-    }
-    @media (max-width: 640px) {
-      .container { width: min(100% - 32px, var(--max)); }
-      .nav { min-height: 66px; }
-      .menu-toggle { display: block; }
-      .nav-links {
-        display: none;
-        position: absolute;
-        left: 16px; right: 16px; top: 72px;
-        padding: 18px;
-        border: 1px solid var(--line);
-        border-radius: 18px;
-        background: rgba(14,16,26,.97);
-        flex-direction: column;
-        align-items: stretch;
-        gap: 17px;
-      }
-      .nav-links.open { display: flex; }
-      .nav-cta { text-align: center; }
-      .hero { padding: 65px 0 44px; }
-      h1 { font-size: clamp(41px, 12vw, 58px); }
-      .hero-copy { font-size: 15px; }
-      .visual { min-height: 350px; }
-      .mockup { width: min(100%, 340px); }
-      .orbit { width: 320px; height: 320px; }
-      .tag-one { right: 0; top: 20px; }
-      .tag-two { left: 0; bottom: 22px; }
-      section { padding: 66px 0; }
-      .benefit-grid, .service-grid, .process-grid { grid-template-columns: 1fr; }
-      .service-card:last-child { grid-column: auto; }
-      .benefit-card { min-height: auto; }
-      .service-card { min-height: auto; }
-      .contact-wrap { padding: 25px 19px; border-radius: 23px; }
-      .footer-inner { flex-direction: column; align-items: flex-start; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .js .reveal { opacity: 1; transform: none; }
-    }
-
-    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
-    body.modal-open { overflow: hidden; }
-    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-
-    /* Отзывы */
-    .feedback-button {
-      position: fixed; right: 20px; bottom: 20px; z-index: 20;
-      padding: 11px 16px;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 12px;
-      color: #c7c8d2;
-      background: rgba(20,22,34,.88);
-      font-size: 12px;
-      cursor: pointer;
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-    }
-    .feedback-button:hover { color: white; border-color: rgba(156,112,255,.45); }
-    .feedback-overlay[hidden] { display: none; }
-    .feedback-overlay { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 20px; background: rgba(0,0,0,.68); backdrop-filter: blur(6px); }
-    .feedback-box { position: relative; width: min(100%, 460px); padding: 28px; border: 1px solid rgba(255,255,255,.12); border-radius: 22px; color: #f5f6fb; background: #10121e; box-shadow: 0 24px 80px rgba(0,0,0,.45); }
-    .feedback-box h2 { margin: 0 35px 8px 0; font-size: 25px; }
-    .feedback-box p { margin: 0 0 20px; color: #a2a5b5; font-size: 13px; }
-    .feedback-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; color: white; background: rgba(255,255,255,.05); font-size: 20px; cursor: pointer; }
-    .feedback-form { display: grid; gap: 12px; }
-    .feedback-field { width: 100%; min-height: 48px; padding: 12px 15px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; color: white; background: rgba(4,5,11,.55); }
-    .feedback-field::placeholder { color: #85889a; }
-    .feedback-field:focus { outline: 2px solid rgba(156,112,255,.55); }
-    .feedback-form textarea { min-height: 120px; resize: vertical; }
-    .feedback-send { min-height: 48px; border: 0; border-radius: 12px; color: white; background: linear-gradient(110deg, #8358ef, #536bea 55%, #388ee7); font-weight: 700; cursor: pointer; }
-    .feedback-send:disabled { opacity: .6; cursor: default; }
-    .feedback-status { min-height: 18px; color: var(--cyan); font-size: 12px; }
-    @media (max-width: 640px) {
-      .feedback-button { right: 14px; bottom: 14px; }
-      .feedback-box { padding: 24px 18px; }
-    }
-  </style>
+@media(max-width:900px){.hg,.cg{grid-template-columns:1fr}.cols,.plans{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.scene{min-height:auto;padding:30px 0}.c1{right:-6px}.c2{left:-6px}.c3{display:none}.ring{width:380px;height:380px;margin:-190px 0 0 -190px}}
+@media(max-width:640px){section{padding:64px 0}.burger{display:block}nav{display:none;position:absolute;left:16px;right:16px;top:72px;flex-direction:column;align-items:stretch;background:#0d1130;border:1px solid var(--line);border-radius:18px;padding:18px;gap:16px}nav.open{display:flex}.steps{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
-  <header class="header">
-    <div class="container nav">
-      <a class="logo" href="#top" aria-label="На главную">
-        <span class="logo-mark">✦</span>
-        <span>Tech<span class="gradient-text">.Bridge</span></span>
-      </a>
+<div class="floor"><i></i></div>
+<header><div class="wrap nav">
+ <a class="logo" href="#top">Tech<span class="g">.Bridge</span></a>
+ <button class="burger" id="burger" aria-label="Меню">☰</button>
+ <nav id="nav"><a href="#why">Преимущества</a><a href="#prices">Цены</a><a href="#process">Как работаем</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a><a class="btn sm" href="#contact">Обсудить проект</a></nav>
+</div></header>
 
-      <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-controls="mainNav" aria-expanded="false">☰</button>
-
-      <nav class="nav-links" id="mainNav" aria-label="Главная навигация">
-        <a href="#advantages">Преимущества</a>
-        <a href="#services">Услуги</a>
-        <a href="#process">Этапы работы</a>
-        <a href="#faq">Вопросы</a>
-        <a class="button nav-cta" href="#contact">Обсудить проект <span>↗</span></a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="reveal">
-          <div class="eyebrow"><span class="eyebrow-dot"></span> Telegram-разработка для бизнеса</div>
-          <h1>Telegram-боты<br>по <span class="gradient-text">самым низким ценам</span></h1>
-          <p class="hero-copy">
-            Разрабатываем Telegram-ботов, рисуем удобный UI-дизайн и поддерживаем ваши проекты —
-            привлекайте клиентов, автоматизируйте работу и увеличивайте продажи без лишних затрат.
-          </p>
-          <div class="hero-actions">
-            <a class="button" href="#contact">Обсудить проект <span>↗</span></a>
-            <a class="button button-outline" href="#services">Посмотреть услуги <span>↓</span></a>
-          </div>
-          <div class="trust-note"><span>✦</span> Лучшая цена на рынке — от 25 $</div>
-        </div>
-
-        <div class="visual reveal" aria-label="Пример интерфейса Telegram-бота">
-          <div class="glow"></div>
-          <div class="orbit"></div>
-          <div class="floating-tag tag-one"><span class="tag-icon">✦</span>Удобно вашим клиентам</div>
-          <div class="floating-tag tag-two"><span class="tag-icon">↗</span>Больше времени на бизнес</div>
-          <div class="mockup">
-            <div class="mockup-top">
-              <div class="mockup-brand"><span class="bot-icon">✦</span> Ваш бизнес-бот</div>
-              <span>● онлайн</span>
-            </div>
-            <div class="chat">
-              <div class="bubble"><strong>Добро пожаловать!</strong><br>Чем можем помочь сегодня?</div>
-              <div class="bubble user">Хочу записаться на услугу</div>
-              <div class="bubble">Конечно! Выберите удобный вариант — это займёт пару секунд.</div>
-              <div class="quick-actions"><span>Выбрать услугу</span><span>Мои записи</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="advantages">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div class="section-kicker">Почему мы</div>
-          <h2>Технологии, которые <span class="gradient-text">работают на вас</span></h2>
-          <p>Без сложных слов и лишних функций — только решения, которые подходят вашему бизнесу.</p>
-        </div>
-
-        <div class="benefit-grid">
-          <article class="benefit-card reveal">
-            <div class="icon-box">✧</div><h3>Индивидуальная разработка</h3>
-            <p>Учитываем ваши задачи, процессы и особенности клиентов.</p>
-          </article>
-          <article class="benefit-card reveal">
-            <div class="icon-box">◈</div><h3>Современный дизайн</h3>
-            <p>Создаём понятные интерфейсы, которыми приятно пользоваться.</p>
-          </article>
-          <article class="benefit-card reveal">
-            <div class="icon-box">⚡</div><h3>Быстрый запуск</h3>
-            <p>Планируем работу по этапам и держим вас в курсе прогресса.</p>
-          </article>
-          <article class="benefit-card reveal">
-            <div class="icon-box">◎</div><h3>Под ваш бизнес</h3>
-            <p>Решения для кафе, магазинов, мастеров, школ и других сфер.</p>
-          </article>
-          <article class="benefit-card reveal">
-            <div class="icon-box">↗</div><h3>Поддержка после запуска</h3>
-            <p>Дорабатываем и поддерживаем бота — оплата только за потраченные часы.</p>
-          </article>
-          <article class="benefit-card reveal">
-            <div class="icon-box">◇</div><h3>Самые низкие цены</h3>
-            <p>Доступная стоимость без скрытых платежей. Бюджет обсуждаем до начала работы.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="services-section" id="services">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div class="section-kicker">Наши услуги</div>
-          <h2>Всё для вашего <span class="gradient-text">Telegram-бизнеса</span></h2>
-          <p>Выберите направление — вместе найдём решение под вашу задачу и бюджет.</p>
-        </div>
-
-        <div class="service-grid">
-          <article class="service-card featured reveal">
-            <div class="service-top"><span class="service-label">Автоматизация</span><span class="icon-box">✦</span></div>
-            <h3>Telegram-боты</h3>
-            <p>Автоматизируем общение с клиентами, приём заказов, запись на услуги, уведомления и продажи через Telegram.</p>
-            <ul class="service-list">
-              <li>Боты для приёма заказов</li><li>Запись клиентов и напоминания</li>
-              <li>Боты для онлайн-школ и магазинов</li><li>Оплата и интеграции</li>
-            </ul>
-            <div class="price">Цена от <strong>299 $</strong></div>
-            <a class="button" href="#contact" data-service="Telegram-бот">Заказать Telegram-бота <span>↗</span></a>
-          </article>
-
-          <article class="service-card reveal">
-            <div class="service-top"><span class="service-label">Интерфейс и маркет</span><span class="icon-box">▣</span></div>
-            <h3>Сайты</h3>
-            <p>Создаем кравивый сайт под ваши критерии, чтобы клиентам хотелось покупать.</p>
-            <ul class="service-list">
-              <li>Дизайн меню и описание</li><li>Дизайн на ваш вкус</li>
-              <li>Карточки товаров и корзина</li><li>Макеты и фирменный стиль</li>
-            </ul>
-            <div class="price">Цена от <strong>599 $</strong></div>
-            <a class="button button-outline" href="#contact" data-service="Дизайн UI">Заказать дизайн <span>↗</span></a>
-          </article>
-
-          <article class="service-card reveal">
-            <div class="service-top"><span class="service-label">Почасовая оплата</span><span class="icon-box">◉</span></div>
-            <h3>Доработка и поддержка</h3>
-            <p>Улучшаем и поддерживаем уже готовых ботов. Платите только за реально потраченные часы.</p>
-            <ul class="service-list">
-              <li>Новые функции и правки</li><li>Исправление ошибок</li>
-              <li>Техническая поддержка</li><li>Интеграции и обновления</li>
-            </ul>
-            <div class="price">Цена от <strong>25 $</strong> / час</div>
-            <a class="button button-outline" href="#contact" data-service="Доработка и поддержка">Обсудить доработку <span>↗</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="process">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div class="section-kicker">Просто и понятно</div>
-          <h2>От задачи — <span class="gradient-text">к запуску</span></h2>
-          <p>Вы понимаете, что происходит на каждом этапе, и участвуете в принятии ключевых решений.</p>
-        </div>
-        <div class="process-grid">
-          <article class="step-card reveal"><div class="step-number">01 / ЗНАКОМСТВО</div><h3>Обсуждаем задачу</h3><p>Уточняем цели, аудиторию и то, как должен работать бот.</p></article>
-          <article class="step-card reveal"><div class="step-number">02 / ПЛАН</div><h3>Готовим решение</h3><p>Согласуем структуру, сроки, этапы и стоимость разработки.</p></article>
-          <article class="step-card reveal"><div class="step-number">03 / РАЗРАБОТКА</div><h3>Создаём продукт</h3><p>Проектируем, разрабатываем и показываем результат поэтапно.</p></article>
-          <article class="step-card reveal"><div class="step-number">04 / ЗАПУСК</div><h3>Запускаем и помогаем</h3><p>Проверяем работу, передаём проект и остаёмся на связи.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="container">
-        <div class="contact-wrap reveal">
-          <div class="contact-copy">
-            <div class="section-kicker">Есть идея?</div>
-            <h2>Давайте превратим её <span class="gradient-text">в работающего бота</span></h2>
-            <p>Расскажите, что хотите создать. Мы свяжемся с вами, обсудим задачу и предложим следующие шаги.</p>
-            <div class="contact-note">✦ Первый разговор — чтобы понять задачу и познакомиться.</div>
-
-            <div style="margin-top: 18px;">
-              <a class="button button-outline" href="https://t.me/Ttttttesst_bot" target="_blank" rel="noopener noreferrer">
-                Написать в Telegram <span>↗</span>
-              </a>
-            </div>
-          </div>
-
-          <form class="contact-form" id="contactForm" method="POST" action="https://formsubmit.co/Lexapolonevich98@gmail.com" novalidate>
-            <input type="hidden" name="_subject" value="Заявка с сайта">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
-            <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-            <input class="field" name="name" type="text" placeholder="Как к вам обращаться?" aria-label="Ваше имя" autocomplete="name" maxlength="100" required>
-            <input class="field" name="contact" type="text" placeholder="Телефон, Telegram или email" aria-label="Контакт для связи" autocomplete="off" maxlength="150" required>
-            <textarea class="field" name="message" placeholder="Коротко о вашей задаче" aria-label="Описание задачи" maxlength="2000"></textarea>
-            <button class="button" id="contactSend" type="submit">Отправить заявку <span>↗</span></button>
-            <div class="form-status" id="formStatus" aria-live="polite"></div>
-            <div class="privacy">Нажимая кнопку, вы соглашаетесь на обработку указанных данных для связи по заявке.</div>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <section id="faq">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div class="section-kicker">FAQ</div>
-          <h2>Частые <span class="gradient-text">вопросы</span></h2>
-        </div>
-        <div class="faq-list">
-          <details class="faq-item reveal">
-            <summary>Сколько стоит разработка?</summary>
-            <p>Telegram-бот — от 299 $, Веб-сайт — от 599 $, доработка и поддержка — от 25 $ в час. Точную стоимость назовём после короткого обсуждения и согласуем до начала работы.</p>
-          </details>
-          <details class="faq-item reveal">
-            <summary>Сколько времени занимает проект?</summary>
-            <p>Срок зависит от функциональности бота. Сроки и этапы фиксируются после обсуждения требований.</p>
-          </details>
-          <details class="faq-item reveal">
-            <summary>Можно ли доработать уже существующего бота?</summary>
-            <p>Да, мы улучшаем готовых ботов, подключаем новые функции и интеграции. Работа оплачивается по часам.</p>
-          </details>
-          <details class="faq-item reveal">
-            <summary>Вы помогаете после запуска?</summary>
-            <p>Да. Поддержка оплачивается по часам — вы платите только за фактически потраченное время.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <a class="logo" href="#top"><span class="logo-mark">✦</span><span>Tech<span class="gradient-text">.Bridge</span></span></a>
-      <span>© <span id="year"></span> Tech.Bridge. Обеспечиваем вас удобствами.</span>
-      <div class="footer-links"><a href="#services">Услуги</a><a href="#contact">Контакты</a></div>
-    </div>
-  </footer>
-
-  <button class="feedback-button" id="feedbackOpen" type="button" aria-haspopup="dialog">Оставить отзыв</button>
-
-  <div class="feedback-overlay" id="feedbackOverlay" hidden>
-    <div class="feedback-box" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
-      <button class="feedback-close" id="feedbackClose" type="button" aria-label="Закрыть">×</button>
-
-      <h2 id="feedbackTitle">Ваш отзыв</h2>
-      <p>Будем рады узнать, что вы думаете о нашей работе.</p>
-
-      <form class="feedback-form" id="feedbackForm" method="POST" action="https://formsubmit.co/Lexapolonevich98@gmail.com" novalidate>
-            <input type="hidden" name="_subject" value="Отзыв с сайта">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
-        <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <input class="feedback-field" name="name" type="text" placeholder="Ваше имя" aria-label="Ваше имя" autocomplete="name" maxlength="100" required>
-        <textarea class="feedback-field" name="review" placeholder="Напишите отзыв" aria-label="Текст отзыва" maxlength="2000" required></textarea>
-        <button class="feedback-send" id="feedbackSend" type="submit">Отправить отзыв ↗</button>
-        <div class="feedback-status" id="feedbackStatus" aria-live="polite"></div>
-      </form>
-    </div>
+<main id="top">
+<section class="hero"><div class="wrap hg">
+ <div class="rv">
+  <h1>Telegram-бот, который <span class="g">продаёт за вас</span> 24/7</h1>
+  <p class="lead">Боты и сайты для кафе, магазинов, мастеров и онлайн-школ. Принимают заказы, записывают клиентов и берут оплату. Цену фиксируем до старта.</p>
+  <div class="acts"><a class="btn" href="#prices">Смотреть цены</a><a class="btn ghost" href="#contact">Получить расчёт бесплатно</a></div>
+  <div class="stats"><div><b>от 99 $</b>первый бот</div><div><b>0 $</b>скрытых платежей</div><div><b>24/7</b>работает без вас</div></div>
+ </div>
+ <div class="scene" id="scene">
+  <div class="stage" id="stage">
+   <div class="ring"></div>
+   <div class="chip c1">✅ Новый заказ: 18 $</div>
+   <div class="chip c2">📅 Запись на 19:00</div>
+   <div class="chip c3">💳 Оплачено</div>
+   <div class="phone">
+    <div class="top"><div class="ava">B</div><div><strong>Кофейня «Зерно»</strong><small>бот · онлайн</small></div></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="keys" id="keys"></div>
+   </div>
+   <p class="note">Живое демо: нажимайте кнопки</p>
   </div>
+ </div>
+</div></section>
 
-  <script>
-    const OWNER_EMAIL = "Lexapolonevich98@gmail.com";
+<section id="why"><div class="wrap">
+ <h2 class="rv">Меньше рутины. <span class="g">Больше заказов.</span></h2>
+ <div class="cols">
+  <div class="glass box tilt rv"><div class="ic">⚡</div><h3>Ответ за секунду</h3><p>Клиент не ждёт, пока вы освободитесь. Бот отвечает сразу, днём и ночью.</p></div>
+  <div class="glass box tilt rv"><div class="ic">🛒</div><h3>Заказы без звонков</h3><p>Выбор, подтверждение, напоминание. Вам приходит готовая заявка.</p></div>
+  <div class="glass box tilt rv"><div class="ic">💳</div><h3>Оплата в чате</h3><p>Клиент платит, не выходя из Telegram. Вы сразу видите уведомление.</p></div>
+ </div>
+</div></section>
 
-    // Отправка письма на почту владельца (сервис FormSubmit).
-    // Возвращает { ok, uncertain?, msg? }.
-    async function sendToOwner(subject, fields) {
-      const payload = { _subject: subject, _captcha: "false", _template: "table", ...fields };
-      try {
-        const res = await fetch("https://formsubmit.co/ajax/" + OWNER_EMAIL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        const json = await res.json().catch(() => ({}));
-        if (res.ok && (json.success === true || json.success === "true")) return { ok: true };
-        return { ok: false, msg: json.message || ("Сервис вернул ошибку " + res.status + ".") };
-      } catch (err) {
-        // Запрос заблокирован браузером — пробуем обычную отправку формы в скрытый iframe
-        try {
-          let frame = document.getElementById("fsFrame");
-          if (!frame) {
-            frame = document.createElement("iframe");
-            frame.name = frame.id = "fsFrame";
-            frame.title = "Отправка формы";
-            frame.hidden = true;
-            document.body.appendChild(frame);
-          }
-          const form = document.createElement("form");
-          form.method = "POST";
-          form.action = "https://formsubmit.co/" + OWNER_EMAIL;
-          form.target = "fsFrame";
-          form.hidden = true;
-          Object.entries(payload).forEach(([name, value]) => {
-            const input = document.createElement("input");
-            input.type = "hidden";
-            input.name = name;
-            input.value = value;
-            form.appendChild(input);
-          });
-          document.body.appendChild(form);
-          form.submit();
-          form.remove();
-          return { ok: true, uncertain: true };
-        } catch (err2) {
-          return { ok: false, msg: "Нет соединения. Проверьте интернет и откройте сайт по адресу https://, а не как файл." };
-        }
-      }
-    }
+<section id="prices"><div class="wrap" style="text-align:center">
+ <h2 class="rv">Выберите свой тариф</h2>
+ <p class="lead rv" style="margin:14px auto 0">Начните с малого и растите. Любой тариф можно расширить позже, ничего не переделывая.</p>
+ <div class="tabs" role="tablist"><button class="on" data-t="bots">Telegram-боты</button><button data-t="sites">Сайты</button></div>
+ <div class="plans" id="plans" style="text-align:left"></div>
+ <div class="guar"><span>Цена фиксируется до начала работы</span><span>Показываем результат по этапам</span><span>Поддержка после запуска</span></div>
+</div></section>
 
-    // Мобильное меню
-    const menuButton = document.querySelector(".menu-toggle");
-    const navLinks = document.querySelector(".nav-links");
+<section id="process"><div class="wrap">
+ <h2 class="rv">Как мы работаем</h2>
+ <div class="steps">
+  <div class="glass step tilt rv"><h3>Обсуждаем</h3><p>Вы описываете задачу и бюджет.</p></div>
+  <div class="glass step tilt rv"><h3>Фиксируем цену</h3><p>Согласуем сумму и сроки заранее.</p></div>
+  <div class="glass step tilt rv"><h3>Делаем</h3><p>Показываем результат по этапам.</p></div>
+  <div class="glass step tilt rv"><h3>Запускаем</h3><p>Проверяем, передаём и помогаем.</p></div>
+ </div>
+</div></section>
 
-    function setMenu(open) {
-      navLinks.classList.toggle("open", open);
-      menuButton.setAttribute("aria-expanded", String(open));
-      menuButton.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
-      menuButton.textContent = open ? "×" : "☰";
-    }
+<section id="reviews"><div class="wrap cg">
+ <div class="rv">
+  <h2>Работали с нами? <span class="g">Оставьте отзыв</span></h2>
+  <p class="lead">Расскажите, как всё прошло. Нам важно ваше мнение, оно помогает делать сервис лучше.</p>
+  <div class="acts"><a class="btn ghost" href="https://t.me/+I_pQcknCJkc5ZjZi" target="_blank" rel="noopener">Отзывы клиентов в Telegram</a></div>
+ </div>
+ <form class="glass" id="rform" novalidate>
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input class="f" name="name" placeholder="Ваше имя" autocomplete="name" maxlength="100" aria-label="Имя">
+  <div class="rate" id="rate" role="radiogroup" aria-label="Оценка"><span>Оценка:</span><button type="button" data-v="1" aria-label="1">★</button><button type="button" data-v="2" aria-label="2">★</button><button type="button" data-v="3" aria-label="3">★</button><button type="button" data-v="4" aria-label="4">★</button><button type="button" data-v="5" aria-label="5">★</button></div>
+  <textarea class="f" name="review" placeholder="Ваш отзыв" maxlength="2000" aria-label="Отзыв"></textarea>
+  <button class="btn" id="rsend" type="submit">Отправить отзыв</button>
+  <div class="st" id="rst" aria-live="polite"></div>
+  <p class="tiny">Отзыв будет отправлен владельцу сайта.</p>
+ </form>
+</div></section>
 
-    menuButton.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
-    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setMenu(false)));
-    document.addEventListener("click", e => {
-      if (navLinks.classList.contains("open") && !navLinks.contains(e.target) && !menuButton.contains(e.target)) setMenu(false);
-    });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+<section id="faq"><div class="wrap">
+ <h2 class="rv">Частые вопросы</h2>
+ <div class="faq">
+  <details class="glass"><summary>Сколько стоит разработка?</summary><p>Боты — от 99 $, сайты — от 390 $, доработка и поддержка — от 25 $ в час. Точную сумму называем после короткого разговора и фиксируем до старта.</p></details>
+  <details class="glass"><summary>Сколько времени это займёт?</summary><p>Зависит от функций. Простой бот делается быстро, сложный проект дольше. Сроки фиксируем вместе с ценой.</p></details>
+  <details class="glass"><summary>Что, если работа затянется?</summary><p>Цены на сайты почти максимальные: обычно вы платите не больше указанной суммы. Если работа идёт дольше двух недель, добавляется 2 $ за каждый лишний день.</p></details>
+  <details class="glass"><summary>Можно доработать уже готового бота?</summary><p>Да. Добавляем функции и интеграции, исправляем ошибки. Оплата по часам.</p></details>
+  <details class="glass"><summary>Вы помогаете после запуска?</summary><p>Да. Поддержка оплачивается по часам, только за реально потраченное время.</p></details>
+ </div>
+</div></section>
 
-    // Плавное появление блоков при прокрутке
-    const revealItems = document.querySelectorAll(".reveal");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+<section id="contact"><div class="wrap cg">
+ <div class="rv">
+  <h2>Расскажите о задаче. <span class="g">Назовём цену сразу.</span></h2>
+  <p class="lead">Быстрее всего ответим в Telegram. Или оставьте заявку, и мы свяжемся сами.</p>
+  <div class="acts"><a class="btn" href="https://t.me/TichBridgebot" target="_blank" rel="noopener">Написать в Telegram</a><a class="btn ghost" href="https://t.me/+I_pQcknCJkc5ZjZi" target="_blank" rel="noopener">Отзывы клиентов</a></div>
+ </div>
+ <form class="glass" id="form" novalidate>
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input class="f" name="name" placeholder="Как к вам обращаться?" autocomplete="name" maxlength="100" aria-label="Имя">
+  <input class="f" name="contact" placeholder="Telegram, телефон или email" maxlength="150" aria-label="Контакт">
+  <textarea class="f" name="message" id="msg" placeholder="Коротко о задаче и бюджете" maxlength="2000" aria-label="Задача"></textarea>
+  <button class="btn" id="send" type="submit">Отправить заявку</button>
+  <div class="st" id="st" aria-live="polite"></div>
+  <p class="tiny">Нажимая кнопку, вы соглашаетесь на обработку данных для связи по заявке.</p>
+ </form>
+</div></section>
+</main>
 
-    if ("IntersectionObserver" in window && !reduceMotion) {
-      const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      revealItems.forEach(item => observer.observe(item));
-    } else {
-      revealItems.forEach(item => item.classList.add("visible"));
-    }
+<footer><div class="wrap fl"><a class="logo" href="#top">Tech<span class="g">.Bridge</span></a><span>© <span id="yr"></span> Tech.Bridge</span><a href="#contact">Связаться</a></div></footer>
+<a class="btn fab" id="fab" href="https://t.me/TichBridgebot" target="_blank" rel="noopener">Написать в Telegram</a>
 
-    // Подстановка выбранной услуги в текст заявки
-    document.querySelectorAll("[data-service]").forEach(button => {
-      button.addEventListener("click", () => {
-        document.querySelector('[name="message"]').value = `Интересует услуга: ${button.dataset.service}. `;
-      });
-    });
+<script>
+/* ПОЧТА, КУДА ПРИХОДЯТ ЗАЯВКИ */
+const OWNER="Lexapolonevich98@gmail.com";
+/* ВАРИАНТ 2 (бесплатно): ключ с web3forms.com. Вставьте сюда, и письма пойдут через него */
+const WEB3KEY="";
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+$("#yr").textContent=new Date().getFullYear();
+const fine=matchMedia("(hover:hover)").matches&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-    // Заявка
-    const contactForm = document.getElementById("contactForm");
-    const contactSend = document.getElementById("contactSend");
-    const formStatus = document.getElementById("formStatus");
+/* меню */
+const nav=$("#nav"),bg=$("#burger");
+bg.onclick=()=>{const o=nav.classList.toggle("open");bg.textContent=o?"×":"☰"};
+$$("nav a").forEach(a=>a.onclick=()=>{nav.classList.remove("open");bg.textContent="☰"});
+addEventListener("scroll",()=>$("#fab").classList.toggle("show",scrollY>700),{passive:true});
 
-    contactForm.addEventListener("submit", async event => {
-      event.preventDefault();
-      const data = new FormData(contactForm);
-      if (data.get("website")) return; // защита от спам-ботов
+/* появление */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
 
-      const name = String(data.get("name") || "").trim();
-      const contact = String(data.get("contact") || "").trim();
-      if (!name || !contact) {
-        formStatus.textContent = "Заполните имя и контакт для связи.";
-        return;
-      }
+/* 3D: телефон следует за мышью */
+if(fine){
+ const sc=$("#scene"),st=$("#stage");
+ sc.addEventListener("mousemove",e=>{const r=sc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;st.style.transform=`rotateY(${x*28}deg) rotateX(${-y*22}deg)`});
+ sc.addEventListener("mouseleave",()=>st.style.transform="");
+}
+function tilt(root){
+ if(!fine)return;
+ $$(".tilt",root).forEach(c=>{
+  c.onmousemove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*12}deg) rotateX(${-y*12}deg) translateZ(14px)`};
+  c.onmouseleave=()=>c.style.transform="";
+ });
+}
 
-      contactSend.disabled = true;
-      formStatus.textContent = "Отправляем заявку…";
+/* демо-бот */
+const msgs=$("#msgs"),keys=$("#keys");
+const flow={
+ start:{t:"Привет! Я бот кофейни «Зерно». Чем помочь?",k:[["☕ Заказать кофе","menu"],["📅 Забронировать стол","book"],["🎁 Мои бонусы","bonus"]]},
+ menu:{t:"Отлично! Что выберем?",k:[["Капучино, 4 $","done"],["Латте, 4.5 $","done"],["Назад","start"]]},
+ book:{t:"На какое время забронировать?",k:[["Сегодня 19:00","done2"],["Завтра 12:00","done2"],["Назад","start"]]},
+ bonus:{t:"У вас 120 бонусов. Это 2 кофе в подарок 🎉",k:[["Потратить сейчас","menu"],["Назад","start"]]},
+ done:{t:"✅ Заказ принят! Будет готов через 5 минут. Владелец уже получил уведомление.",k:[["Начать заново","start"]]},
+ done2:{t:"✅ Стол забронирован. Напомню за час до визита.",k:[["Начать заново","start"]]}
+};
+function say(t,me){const d=document.createElement("div");d.className="m"+(me?" me":"");d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function show(id,first){
+ const n=flow[id];keys.innerHTML="";
+ const ty=document.createElement("div");ty.className="m typing";ty.innerHTML="<i></i><i></i><i></i>";
+ msgs.appendChild(ty);msgs.scrollTop=msgs.scrollHeight;
+ setTimeout(()=>{ty.remove();say(n.t);
+  n.k.forEach(([l,to])=>{const b=document.createElement("button");b.textContent=l;b.onclick=()=>{say(l,1);show(to)};keys.appendChild(b)})},first?500:700);
+}
+show("start",1);
 
-      const r = await sendToOwner("Заявка с сайта", {
-        "Имя": name,
-        "Контакт": contact,
-        "Задача": String(data.get("message") || "").trim() || "не указана"
-      });
+/* ЦЕНЫ: меняйте тут */
+const PLANS={
+ bots:[
+  {n:"Старт",f:"Для быстрого запуска и первых клиентов",p:99,l:["Ответы на частые вопросы","Кнопки и простой сценарий","Приём заявок","Базовые уведомления"]},
+  {n:"Бизнес",f:"Для магазинов, кафе и записи клиентов",p:299,hot:1,l:["Несколько сценариев","Каталог товаров или услуг","Запись и напоминания","Уведомления вам и клиентам","Админ-панель"]},
+  {n:"Про",f:"Для сложных процессов и автоматизации",p:599,l:["Приём оплаты в чате","Интеграции с CRM и таблицами","Рассылки и бонусная система","Индивидуальные функции","Приоритетная поддержка"]}
+ ],
+ sites:[
+  {n:"Старт",f:"Компактная страница для услуги или специалиста",p:390,l:["Дизайн одной страницы","Информация об услугах","Контакты и кнопка связи","Адаптация под телефон"]},
+  {n:"Профи",f:"Сайт с разделами под ваш бизнес",p:599,hot:1,l:["Несколько страниц","Каталог товаров или услуг","Форма заявки","Индивидуальный дизайн","Кнопки Telegram и WhatsApp"]},
+  {n:"Магазин",f:"Полноценные продажи онлайн",p:999,l:["Карточки товаров и корзина","Приём оплаты","Личный кабинет клиента","Связка с Telegram-ботом","Приоритетная поддержка"]}
+ ]
+};
+let kind="bots";
+function draw(){
+ $("#plans").innerHTML=PLANS[kind].map((p,i)=>`<article class="glass plan tilt rv in ${p.hot?"hot":""}">${p.hot?'<span class="badge">Выбирают чаще всего</span>':""}<h3>${p.n}</h3><div class="for">${p.f}</div><div class="pr">${p.p} $ <small>от</small></div><ul>${p.l.map(x=>`<li>${x}</li>`).join("")}</ul><button class="btn ${p.hot?"":"ghost"}" data-i="${i}">Выбрать «${p.n}»</button></article>`).join("");
+ $$("#plans button").forEach(b=>b.onclick=()=>{
+  const p=PLANS[kind][+b.dataset.i];
+  $("#msg").value=`Хочу заказать: ${kind==="bots"?"Telegram-бот":"сайт"}, тариф «${p.n}» (от ${p.p} $).`;
+  $("#contact").scrollIntoView({behavior:"smooth"});
+  setTimeout(()=>$('[name="name"]').focus({preventScroll:true}),700);
+ });
+ tilt($("#plans"));
+}
+$$(".tabs button").forEach(b=>b.onclick=()=>{kind=b.dataset.t;$$(".tabs button").forEach(x=>x.classList.toggle("on",x===b));draw()});
+draw();
 
-      contactSend.disabled = false;
-      if (r.ok) {
-        formStatus.textContent = r.uncertain
-          ? "Заявка отправлена. Если мы не ответим в ближайшее время — напишите нам в Telegram."
-          : "Спасибо! Заявка отправлена, мы скоро свяжемся с вами.";
-        contactForm.reset();
-      } else {
-        formStatus.textContent = "Не отправлено: " + r.msg + " Напишите нам в Telegram.";
-      }
-    });
+tilt(document);
+$$(".rv:not(.in)").forEach(el=>io.observe(el));
 
-    // Отзывы (модальное окно)
-    const feedbackOverlay = document.getElementById("feedbackOverlay");
-    const feedbackOpen = document.getElementById("feedbackOpen");
-    const feedbackClose = document.getElementById("feedbackClose");
-    const feedbackForm = document.getElementById("feedbackForm");
-    const feedbackStatus = document.getElementById("feedbackStatus");
-    const feedbackSend = document.getElementById("feedbackSend");
-    let closeTimer = null;
-
-    function openFeedback() {
-      clearTimeout(closeTimer);
-      feedbackOverlay.hidden = false;
-      document.body.classList.add("modal-open");
-      feedbackForm.querySelector('[name="name"]').focus();
-    }
-
-    function closeFeedback() {
-      clearTimeout(closeTimer);
-      feedbackOverlay.hidden = true;
-      document.body.classList.remove("modal-open");
-      feedbackStatus.textContent = "";
-      feedbackOpen.focus();
-    }
-
-    feedbackOpen.addEventListener("click", openFeedback);
-    feedbackClose.addEventListener("click", closeFeedback);
-    feedbackOverlay.addEventListener("click", e => { if (e.target === feedbackOverlay) closeFeedback(); });
-
-    document.addEventListener("keydown", e => {
-      if (feedbackOverlay.hidden) return;
-      if (e.key === "Escape") { closeFeedback(); return; }
-      if (e.key === "Tab") { // удерживаем фокус внутри окна
-        const items = [...feedbackOverlay.querySelectorAll("button, input:not(.hp), textarea")].filter(el => !el.disabled);
-        const first = items[0], last = items[items.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
-    });
-
-    feedbackForm.addEventListener("submit", async event => {
-      event.preventDefault();
-      const data = new FormData(feedbackForm);
-      if (data.get("website")) return; // защита от спам-ботов
-
-      const name = String(data.get("name") || "").trim();
-      const review = String(data.get("review") || "").trim();
-      if (!name || !review) {
-        feedbackStatus.textContent = "Заполните имя и текст отзыва.";
-        return;
-      }
-
-      feedbackSend.disabled = true;
-      feedbackStatus.textContent = "Отправляем отзыв…";
-
-      const r = await sendToOwner("Отзыв с сайта", { "Имя": name, "Отзыв": review });
-
-      feedbackSend.disabled = false;
-      if (r.ok) {
-        feedbackStatus.textContent = "Спасибо за отзыв!";
-        feedbackForm.reset();
-        closeTimer = setTimeout(closeFeedback, 1800);
-      } else {
-        feedbackStatus.textContent = "Не отправлено: " + r.msg;
-      }
-    });
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+/* заявка на почту */
+async function sendMail(fields,subject){
+ if(WEB3KEY){
+  try{
+   const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({access_key:WEB3KEY,subject:subject||"Заявка с сайта Tech.Bridge",from_name:"Tech.Bridge",...fields})});
+   const j=await r.json().catch(()=>({}));
+   return j.success?{ok:true}:{ok:false,msg:j.message||"Ошибка "+r.status+"."};
+  }catch(e){return{ok:false,msg:"Нет соединения."}}
+ }
+ const body={_subject:subject||"Заявка с сайта Tech.Bridge",_captcha:"false",_template:"table",...fields};
+ if(/^\S+@\S+\.\S+$/.test(fields["Контакт"]||""))body._replyto=fields["Контакт"];
+ try{
+  const r=await fetch("https://formsubmit.co/ajax/"+OWNER,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(r.ok&&(j.success===true||j.success==="true"))return{ok:true};
+  return{ok:false,msg:j.message||"Сервис вернул ошибку "+r.status+"."};
+ }catch(e){return{ok:false,msg:"Нет соединения. Откройте сайт по https://, а не как файл."}}
+}
+$("#form").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const f=new FormData(e.target),st=$("#st"),btn=$("#send");
+ if(f.get("website"))return;
+ const name=(f.get("name")||"").trim(),contact=(f.get("contact")||"").trim();
+ st.className="st";
+ if(!name||!contact){st.className="st err";st.textContent="Укажите имя и контакт для связи.";return}
+ btn.disabled=true;st.textContent="Отправляем…";
+ const data={"Имя":name,"Контакт":contact,"Задача":(f.get("message")||"").trim()||"не указана"};
+ const r=await sendMail(data);
+ btn.disabled=false;
+ if(r.ok){st.textContent="Спасибо! Заявка отправлена, скоро свяжемся с вами.";e.target.reset()}
+ else{
+  const mt=`mailto:${OWNER}?subject=${encodeURIComponent("Заявка с сайта Tech.Bridge")}&body=${encodeURIComponent(`Имя: ${name}\nКонтакт: ${contact}\nЗадача: ${data["Задача"]}`)}`;
+  st.className="st err";st.innerHTML="";
+  st.append("Не отправлено: "+r.msg+" Напишите нам в Telegram или ");
+  const a=document.createElement("a");a.href=mt;a.textContent="отправьте письмом";st.append(a,".");
+ }
+});
+/* отзыв на почту */
+let stars=0;
+$$("#rate button").forEach(b=>b.onclick=()=>{stars=+b.dataset.v;$$("#rate button").forEach(x=>x.classList.toggle("on",+x.dataset.v<=stars))});
+$("#rform").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const f=new FormData(e.target),st=$("#rst"),btn=$("#rsend");
+ if(f.get("website"))return;
+ const name=(f.get("name")||"").trim(),text=(f.get("review")||"").trim();
+ st.className="st";
+ if(!name||!text){st.className="st err";st.textContent="Укажите имя и напишите отзыв.";return}
+ if(!stars){st.className="st err";st.textContent="Поставьте оценку.";return}
+ btn.disabled=true;st.textContent="Отправляем…";
+ const r=await sendMail({"Имя":name,"Оценка":"★".repeat(stars)+" ("+stars+" из 5)","Отзыв":text},"Новый отзыв на сайте Tech.Bridge");
+ btn.disabled=false;
+ if(r.ok){st.textContent="Спасибо за отзыв!";e.target.reset();stars=0;$$("#rate button").forEach(x=>x.classList.remove("on"))}
+ else{
+  const mt=`mailto:${OWNER}?subject=${encodeURIComponent("Отзыв на сайте Tech.Bridge")}&body=${encodeURIComponent(`Имя: ${name}\nОценка: ${stars} из 5\nОтзыв: ${text}`)}`;
+  st.className="st err";st.innerHTML="";
+  st.append("Не отправлено: "+r.msg+" ");
+  const a=document.createElement("a");a.href=mt;a.textContent="Отправить отзыв письмом";st.append(a);
+ }
+});
+</script>
 </body>
 </html>
